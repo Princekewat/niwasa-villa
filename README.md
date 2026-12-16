@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## MongoDB
+
+Set `MONGODB_URI` in `.env.local` to your MongoDB connection string. The existing
+`MONGODB_URL` variable is also supported for compatibility. Restart the dev server
+after changing environment variables. Bookings, contact enquiries, and reviews are
+saved to MongoDB through the app's API routes.
+
+## Admin panel
+
+Open `/admin` to view bookings, contact enquiries, and guest reviews.
+Configure these values in `.env.local` before starting the app:
+
+```env
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=choose-a-strong-password
+ADMIN_SECRET=use-a-long-random-secret
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
