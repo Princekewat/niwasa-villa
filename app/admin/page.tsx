@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type Booking = {
   _id: string;
@@ -43,53 +43,89 @@ type Tab = "overview" | "bookings" | "enquiries" | "reviews";
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [loginError, setLoginError] = useState("");
+  const [dataError, setDataError] = useState("");
   const [data, setData] = useState<AdminData | null>(null);
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<Tab>("overview");
   const [query, setQuery] = useState("");
 
-  async function loadData() {
+  const loadData = useCallback(async () => {
     setLoading(true);
-    const response = await fetch("/api/admin/data", { cache: "no-store" });
-    if (response.status === 401) {
-      setAuthenticated(false);
-      setData(null);
-    } else if (response.ok) {
+    setDataError("");
+    try {
+      const response = await fetch("/api/admin/data", {
+        cache: "no-store",
+        credentials: "include",
+      });
+      if (response.status === 401) {
+        setAuthenticated(false);
+        setData(null);
+        return;
+      }
+
+      const body = await response.json();
+      if (!response.ok) {
+        setAuthenticated((current) => current ?? false);
+        setDataError(body.error || "Unable to load admin data.");
+        return;
+      }
+
       setAuthenticated(true);
-      setData(await response.json());
+      setData(body);
+    } catch {
+      setAuthenticated((current) => current ?? false);
+      setDataError("Could not connect to the server. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
-  }
+  }, []);
 
   useEffect(() => {
-    loadData();
-  }, []);
+    const timeoutId = window.setTimeout(() => {
+      void loadData();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [loadData]);
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoginError("");
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/admin/auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username: form.get("username"),
-        password: form.get("password"),
-      }),
-    });
-    if (response.ok) {
-      setAuthenticated(true);
-      await loadData();
-    } else {
+    try {
+      const response = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          username: form.get("username"),
+          password: form.get("password"),
+        }),
+      });
       const body = await response.json();
-      setLoginError(body.error || "Unable to sign in.");
+      if (response.ok) {
+        setAuthenticated(true);
+        await loadData();
+      } else {
+        setLoginError(body.error || "Unable to sign in.");
+      }
+    } catch {
+      setLoginError("Could not connect to the server. Please try again.");
     }
   }
 
   async function logout() {
-    await fetch("/api/admin/auth", { method: "DELETE" });
-    setAuthenticated(false);
-    setData(null);
+    try {
+      await fetch("/api/admin/auth", {
+        method: "DELETE",
+        credentials: "include",
+      });
+      setAuthenticated(false);
+      setData(null);
+      setDataError("");
+    } catch {
+      setDataError("Could not sign out. Please try again.");
+    }
   }
 
   const formatDate = (value: string) =>
@@ -187,6 +223,13 @@ export default function AdminPage() {
             </div>
           </div>
         </header>
+
+        {dataError && (
+          <div className="admin-error-banner" role="alert">
+            <span>{dataError}</span>
+            <button type="button" onClick={loadData} disabled={loading}>Try again</button>
+          </div>
+        )}
 
         {loading ? (
           <div className="admin-loading-inline">Loading records...</div>
