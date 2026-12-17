@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { navigation, siteData } from "@/lib/site-data";
+import { useLanguage } from "@/lib/language";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   return (
     <header className="header">
@@ -14,14 +16,26 @@ export default function Header() {
         <span>✿</span>
         <div>
           {siteData.name}
-          <small>Luxury Villa & Resort</small>
+          <small>{t("Luxury Villa & Resort")}</small>
         </div>
       </Link>
+
+      <label className="language-switcher">
+        <span className="sr-only">{t("Choose language")}</span>
+        <select
+          aria-label={t("Choose language")}
+          value={language}
+          onChange={(event) => setLanguage(event.target.value as "en" | "hi")}
+        >
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </label>
 
       <button
         type="button"
         className={`menu-toggle${menuOpen ? " is-open" : ""}`}
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-label={menuOpen ? t("Close navigation menu") : t("Open navigation menu")}
         aria-expanded={menuOpen}
         aria-controls="primary-navigation"
         onClick={() => setMenuOpen((open) => !open)}
@@ -35,7 +49,7 @@ export default function Header() {
       <nav
         id="primary-navigation"
         className={menuOpen ? "is-open" : ""}
-        aria-label="Main navigation"
+        aria-label={t("Main navigation")}
       >
         {navigation.map((item) => (
           <Link
@@ -43,7 +57,7 @@ export default function Header() {
             href={item.href}
             onClick={() => setMenuOpen(false)}
           >
-            {item.name}
+            {t(item.name)}
           </Link>
         ))}
         <Link
@@ -51,13 +65,13 @@ export default function Header() {
           className="mobile-book-btn"
           onClick={() => setMenuOpen(false)}
         >
-          Book Your Stay →
+          {t("Book Your Stay")} →
         </Link>
       </nav>
 
       {/* Booking Button */}
       <Link href="/rooms#booking" className="book-btn">
-        Book Now →
+        {t("Book Now")} →
       </Link>
     </header>
   );

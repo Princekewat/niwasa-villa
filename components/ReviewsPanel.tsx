@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { useLanguage } from "@/lib/language";
 
 type GuestReview = {
   id: string;
@@ -11,6 +12,7 @@ type GuestReview = {
 };
 
 export default function ReviewsPanel() {
+  const { language, t } = useLanguage();
   const [reviews, setReviews] = useState<GuestReview[]>([]);
   const [rating, setRating] = useState(5);
   const [loadingReviews, setLoadingReviews] = useState(true);
@@ -96,25 +98,27 @@ export default function ReviewsPanel() {
       <section className="reviews-list" aria-labelledby="guest-reviews-title">
         <div className="reviews-heading">
           <div>
-            <p className="form-kicker">KIND WORDS</p>
-            <h2 id="guest-reviews-title">Guest experiences</h2>
+            <p className="form-kicker">{t("KIND WORDS")}</p>
+            <h2 id="guest-reviews-title">{t("Guest experiences")}</h2>
           </div>
           <span className="reviews-count">
-            {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+            {reviews.length} {t(reviews.length === 1 ? "review" : "reviews")}
           </span>
         </div>
 
-        {loadingReviews && <p className="reviews-message">Loading reviews…</p>}
+        {loadingReviews && (
+          <p className="reviews-message">{t("Loading reviews…")}</p>
+        )}
         {!loadingReviews && error && (
           <p className="reviews-message reviews-error" role="alert">
-            {error}
+            {t(error)}
           </p>
         )}
         {!loadingReviews && !error && reviews.length === 0 && (
           <div className="reviews-empty">
             <span aria-hidden="true">✦</span>
-            <h3>Be the first to share your stay</h3>
-            <p>Your experience can help future guests plan their visit.</p>
+            <h3>{t("Be the first to share your stay")}</h3>
+            <p>{t("Your experience can help future guests plan their visit.")}</p>
           </div>
         )}
 
@@ -122,18 +126,24 @@ export default function ReviewsPanel() {
           {reviews.map((review) => (
             <article className="review-card" key={review.id}>
               <div className="review-card-top">
-                <span className="review-stars" aria-label={`${review.rating} out of 5 stars`}>
+                <span
+                  className="review-stars"
+                  aria-label={`${review.rating} ${t("out of 5 stars")}`}
+                >
                   {"★".repeat(review.rating)}
                   <span className="review-stars-empty">
                     {"★".repeat(5 - review.rating)}
                   </span>
                 </span>
                 <time dateTime={review.createdAt}>
-                  {new Date(review.createdAt).toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })}
+                  {new Date(review.createdAt).toLocaleDateString(
+                    language === "hi" ? "hi-IN" : "en-IN",
+                    {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    }
+                  )}
                 </time>
               </div>
               <p className="review-message">{review.message}</p>
@@ -144,15 +154,15 @@ export default function ReviewsPanel() {
       </section>
 
       <section className="review-form-card" aria-labelledby="write-review-title">
-        <p className="form-kicker">YOUR STORY MATTERS</p>
-        <h2 id="write-review-title">Share your experience</h2>
+        <p className="form-kicker">{t("YOUR STORY MATTERS")}</p>
+        <h2 id="write-review-title">{t("Share your experience")}</h2>
         <p className="review-form-intro">
-          Stayed at Niwasa Villa? Tell other guests what you loved.
+          {t("Stayed at Niwasa Villa? Tell other guests what you loved.")}
         </p>
 
         <form className="review-form" onSubmit={handleSubmit}>
           <div className="review-field">
-            <label htmlFor="review-name">Your name</label>
+            <label htmlFor="review-name">{t("Your name")}</label>
             <input
               id="review-name"
               name="name"
@@ -160,13 +170,13 @@ export default function ReviewsPanel() {
               minLength={2}
               maxLength={80}
               autoComplete="name"
-              placeholder="Enter your name"
+              placeholder={t("Enter your name")}
               required
             />
           </div>
 
           <fieldset className="rating-field">
-            <legend>Your rating</legend>
+            <legend>{t("Your rating")}</legend>
             <div className="rating-options">
               {[1, 2, 3, 4, 5].map((value) => (
                 <label className="rating-option" key={value}>
@@ -176,7 +186,7 @@ export default function ReviewsPanel() {
                     value={value}
                     checked={rating === value}
                     onChange={() => setRating(value)}
-                    aria-label={`${value} ${value === 1 ? "star" : "stars"}`}
+                    aria-label={`${value} ${t(value === 1 ? "star" : "stars")}`}
                   />
                   <span aria-hidden="true">★</span>
                 </label>
@@ -185,14 +195,14 @@ export default function ReviewsPanel() {
           </fieldset>
 
           <div className="review-field">
-            <label htmlFor="review-message">Your review</label>
+            <label htmlFor="review-message">{t("Your review")}</label>
             <textarea
               id="review-message"
               name="message"
               minLength={10}
               maxLength={1200}
               rows={5}
-              placeholder="What made your stay special?"
+              placeholder={t("What made your stay special?")}
               required
             />
           </div>
@@ -204,12 +214,12 @@ export default function ReviewsPanel() {
           )}
           {notice && (
             <p className="review-feedback" role="status">
-              {notice}
+              {t(notice)}
             </p>
           )}
 
           <button type="submit" disabled={submitting}>
-            {submitting ? "Submitting…" : "Submit review"}
+            {submitting ? t("Submitting…") : t("Submit review")}
             <span aria-hidden="true">→</span>
           </button>
         </form>

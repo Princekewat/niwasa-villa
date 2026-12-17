@@ -2,8 +2,10 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { useLanguage } from "@/lib/language";
 
 export default function ContactForm() {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
@@ -32,11 +34,11 @@ export default function ContactForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Message sending failed");
+        throw new Error(t(data.error || "Message sending failed"));
       }
 
       setSuccess(true);
-      setMessage("Thank you! Your message has been sent.");
+      setMessage(t("Thank you! Your message has been sent."));
       form.reset();
 
     } catch (error) {
@@ -44,7 +46,7 @@ export default function ContactForm() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Something went wrong"
+          : t("Something went wrong")
       );
     } finally {
       setLoading(false);
@@ -54,50 +56,50 @@ export default function ContactForm() {
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-field">
-        <label htmlFor="contact-name">Full name</label>
+        <label htmlFor="contact-name">{t("Full name")}</label>
         <input
           id="contact-name"
           type="text"
           name="name"
-          placeholder="Enter your name"
+          placeholder={t("Enter your name")}
           required
         />
       </div>
 
       <div className="contact-field">
-        <label htmlFor="contact-email">Email address</label>
+        <label htmlFor="contact-email">{t("Email address")}</label>
         <input
           id="contact-email"
           type="email"
           name="email"
-          placeholder="you@example.com"
+          placeholder={t("you@example.com")}
           required
         />
       </div>
 
       <div className="contact-field contact-field-full">
-        <label htmlFor="contact-subject">What would you like to discuss?</label>
+        <label htmlFor="contact-subject">{t("What would you like to discuss?")}</label>
         <input
           id="contact-subject"
           type="text"
           name="subject"
-          placeholder="Room enquiry, celebration, dining..."
+          placeholder={t("Room enquiry, celebration, dining...")}
         />
       </div>
 
       <div className="contact-field contact-field-full">
-        <label htmlFor="contact-message">Your message</label>
+        <label htmlFor="contact-message">{t("Your message")}</label>
         <textarea
           id="contact-message"
           name="message"
-          placeholder="Tell us your dates, group size or any special request..."
+          placeholder={t("Tell us your dates, group size or any special request...")}
           rows={5}
           required
         />
       </div>
 
       <button type="submit" disabled={loading}>
-        <span>{loading ? "Sending..." : "Send Enquiry"}</span>
+        <span>{loading ? t("Sending...") : t("Send Enquiry")}</span>
         <b aria-hidden="true">→</b>
       </button>
 

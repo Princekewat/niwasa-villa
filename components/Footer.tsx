@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { navigation, siteData } from "@/lib/site-data";
+import { useLanguage } from "@/lib/language";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="footer">
       <div>
         <h2>{siteData.name}</h2>
-        <p>{siteData.tagline}</p>
+        <p>{t(siteData.tagline)}</p>
         <a
           className="footer-map-link"
           href={siteData.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Open Niwasa Villa location in Google Maps"
+          aria-label={t("Visit Niwasa Villa location in Google Maps")}
         >
           <span aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
@@ -20,7 +23,7 @@ export default function Footer() {
               <circle cx="12" cy="10" r="2.5" />
             </svg>
           </span>
-          <b>Visit Us</b>
+          <b>{t("Visit Us")}</b>
         </a>
         <div className="footer-social">
           <a
@@ -49,16 +52,16 @@ export default function Footer() {
       </div>
 
       <div>
-        <h3>Quick Links</h3>
+        <h3>{t("Quick Links")}</h3>
         {navigation.map((item) => (
           <Link key={item.href} href={item.href}>
-            {item.name}
+            {t(item.name)}
           </Link>
         ))}
       </div>
 
       <div>
-        <h3>Contact</h3>
+        <h3>{t("Contact")}</h3>
         <div className="footer-contact">
           <a
             className="footer-contact-item"
@@ -101,9 +104,9 @@ export default function Footer() {
       </div>
 
       <p className="copyright">
-        © 2026 Niwasa Villa. All rights reserved.
+        © 2026 Niwasa Villa. {t("All rights reserved.")}
         <span aria-hidden="true"> | </span>
-        Developed by{" "}
+        {t("Developed by")}{" "}
         <a
           href="https://www.kashyap.me"
           target="_blank"

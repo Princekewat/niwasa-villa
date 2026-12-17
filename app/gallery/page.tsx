@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { useLanguage } from "@/lib/language";
 
 const gallery = [
   "/images/gallery-one.jpg",
@@ -14,6 +15,7 @@ const gallery = [
 
 export default function GalleryPage() {
   const bannerRef = useRef<HTMLElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!bannerRef.current) return;
@@ -36,16 +38,16 @@ export default function GalleryPage() {
     <>
       <section className="page-banner gallery-banner" ref={bannerRef}>
         <div className="gallery-banner-content">
-          <p>OUR BEAUTIFUL PROPERTY</p>
-          <h1>Photo Gallery</h1>
-          <span>Home / Gallery</span>
+          <p>{t("OUR BEAUTIFUL PROPERTY")}</p>
+          <h1>{t("Photo Gallery")}</h1>
+          <span>{t("Home / Gallery")}</span>
         </div>
       </section>
 
       <section className="section">
         <div className="section-title">
-          <p>EXPLORE NIWASA VILLA</p>
-          <h2>A Glimpse of Paradise</h2>
+          <p>{t("EXPLORE NIWASA VILLA")}</p>
+          <h2>{t("A Glimpse of Paradise")}</h2>
         </div>
 
         <div className="gallery-grid">
@@ -53,7 +55,7 @@ export default function GalleryPage() {
             <div key={image} className="gallery-item">
               <img
                 src={image}
-                alt={`Niwasa Villa gallery ${index + 1}`}
+                alt={`${t("Niwasa Villa gallery")} ${index + 1}`}
               />
             </div>
           ))}

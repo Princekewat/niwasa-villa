@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { useLanguage } from "@/lib/language";
 
 function getNextLocalDate(date: string) {
   if (!date) return "";
@@ -14,6 +15,7 @@ function getNextLocalDate(date: string) {
 }
 
 export default function BookingForm() {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
@@ -42,11 +44,11 @@ export default function BookingForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Booking failed");
+        throw new Error(t(data.error || "Booking failed"));
       }
 
       setSuccess(true);
-      setMessage("Your booking request was submitted successfully!");
+      setMessage(t("Your booking request was submitted successfully!"));
       form.reset();
       setCheckIn("");
 
@@ -55,7 +57,7 @@ export default function BookingForm() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Something went wrong"
+          : t("Something went wrong")
       );
     } finally {
       setLoading(false);
@@ -64,40 +66,40 @@ export default function BookingForm() {
 
   return (
     <form className="booking-form" onSubmit={handleSubmit}>
-      <h2>Book Your Stay</h2>
+      <h2>{t("Book Your Stay")}</h2>
 
       <input
         type="text"
         name="fullName"
-        placeholder="Full Name"
+        placeholder={t("Full Name")}
         required
       />
 
       <input
         type="email"
         name="email"
-        placeholder="Email Address"
+        placeholder={t("Email Address")}
         required
       />
 
       <input
         type="tel"
         name="phone"
-        placeholder="Phone Number"
+        placeholder={t("Phone Number")}
         required
       />
 
       <select name="roomType" defaultValue="" required>
         <option value="" disabled>
-          Select Room Type
+          {t("Select Room Type")}
         </option>
-        <option value="Deluxe Room">Deluxe Room</option>
-        <option value="Premium Room">Premium Room</option>
-        <option value="Luxury Suite">Luxury Suite</option>
-        <option value="Private Villa">Private Villa</option>
+        <option value="Deluxe Room">{t("Deluxe Room")}</option>
+        <option value="Premium Room">{t("Premium Room")}</option>
+        <option value="Luxury Suite">{t("Luxury Suite")}</option>
+        <option value="Private Villa">{t("Private Villa")}</option>
       </select>
 
-      <label>Check-in Date</label>
+      <label>{t("Check-in Date")}</label>
       <input
         type="date"
         name="checkIn"
@@ -106,7 +108,7 @@ export default function BookingForm() {
         required
       />
 
-      <label>Check-out Date</label>
+      <label>{t("Check-out Date")}</label>
       <input
         type="date"
         name="checkOut"
@@ -117,7 +119,7 @@ export default function BookingForm() {
       <input
         type="number"
         name="guests"
-        placeholder="Number of Guests"
+        placeholder={t("Number of Guests")}
         min="1"
         max="20"
         defaultValue="2"
@@ -126,12 +128,12 @@ export default function BookingForm() {
 
       <textarea
         name="message"
-        placeholder="Special Requests (Optional)"
+        placeholder={t("Special Requests (Optional)")}
         rows={4}
       />
 
       <button type="submit" disabled={loading}>
-        {loading ? "Submitting..." : "Confirm Booking →"}
+        {loading ? t("Submitting...") : `${t("Confirm Booking")} →`}
       </button>
 
       {message && (

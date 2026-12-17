@@ -4,9 +4,11 @@ import { useEffect, useRef } from "react";
 import ContactForm from "@/components/ContactForm";
 import { siteData } from "@/lib/site-data";
 import gsap from "gsap";
+import { useLanguage } from "@/lib/language";
 
 export default function ContactPage() {
   const bannerRef = useRef<HTMLElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!bannerRef.current) return;
@@ -29,19 +31,18 @@ export default function ContactPage() {
     <>
       <section className="page-banner contact-banner" ref={bannerRef}>
         <div className="contact-banner-content">
-          <p>GET IN TOUCH</p>
-          <h1>Let&apos;s Plan Your Stay</h1>
-          <span>Home / Contact</span>
+          <p>{t("GET IN TOUCH")}</p>
+          <h1>{t("Let's Plan Your Stay")}</h1>
+          <span>{t("Home / Contact")}</span>
         </div>
       </section>
 
       <section className="contact-section">
         <div className="contact-intro">
-          <p className="gold-text">GUEST ENQUIRIES</p>
-          <h2>We&apos;re here to make your visit memorable</h2>
+          <p className="gold-text">{t("GUEST ENQUIRIES")}</p>
+          <h2>{t("We're here to make your visit memorable")}</h2>
           <p>
-            Share your travel plans or ask us anything about rooms, dining,
-            celebrations and experiences at Niwasa Villa.
+            {t("Share your travel plans or ask us anything about rooms, dining, celebrations and experiences at Niwasa Villa.")}
           </p>
         </div>
 
@@ -52,7 +53,7 @@ export default function ContactPage() {
               href={siteData.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open Niwasa Villa location in Google Maps"
+              aria-label={t("Open Niwasa Villa location in Google Maps")}
             >
               <span className="contact-detail-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -61,9 +62,9 @@ export default function ContactPage() {
                 </svg>
               </span>
               <div>
-                <h3>Visit Us</h3>
+                <h3>{t("Visit Us")}</h3>
                 <p>{siteData.address}</p>
-                <span className="map-link-label">Open in Google Maps <b>→</b></span>
+                <span className="map-link-label">{t("Open in Google Maps")} <b>→</b></span>
               </div>
             </a>
 
@@ -74,7 +75,7 @@ export default function ContactPage() {
                 </svg>
               </span>
               <div>
-                <h3>Call Our Team</h3>
+                <h3>{t("Call Our Team")}</h3>
                 <a href={`tel:${siteData.phone.replace(/[^+\d]/g, "")}`}>
                   {siteData.phone}
                 </a>
@@ -89,20 +90,20 @@ export default function ContactPage() {
                 </svg>
               </span>
               <div>
-                <h3>Email Us</h3>
+                <h3>{t("Email Us")}</h3>
                 <a href={`mailto:${siteData.email}`}>{siteData.email}</a>
               </div>
             </div>
 
             <div className="contact-hours">
-              <p>Guest assistance</p>
-              <strong>Available 24 hours</strong>
+              <p>{t("Guest assistance")}</p>
+              <strong>{t("Available 24 hours")}</strong>
             </div>
           </aside>
 
           <div className="contact-form-card">
-            <p className="form-kicker">SEND A MESSAGE</p>
-            <h2>How can we help?</h2>
+            <p className="form-kicker">{t("SEND A MESSAGE")}</p>
+            <h2>{t("How can we help?")}</h2>
             <ContactForm />
           </div>
         </div>

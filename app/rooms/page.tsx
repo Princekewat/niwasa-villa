@@ -1,34 +1,39 @@
+"use client";
+
 import { rooms } from "@/lib/site-data";
 import BookingForm from "@/components/BookingForm";
+import { useLanguage } from "@/lib/language";
 
 export default function RoomsPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <section className="page-banner rooms-banner">
         <div>
-          <p>COMFORT & LUXURY</p>
-          <h1>Our Rooms</h1>
-          <span>Home / Rooms</span>
+          <p>{t("COMFORT & LUXURY")}</p>
+          <h1>{t("Our Rooms")}</h1>
+          <span>{t("Home / Rooms")}</span>
         </div>
       </section>
 
       <section className="section">
         <div className="section-title">
-          <p>ACCOMMODATION</p>
-          <h2>Choose Your Perfect Stay</h2>
+          <p>{t("ACCOMMODATION")}</p>
+          <h2>{t("Choose Your Perfect Stay")}</h2>
         </div>
 
         <div className="room-grid">
           {rooms.map((room) => (
             <div className="room-card" key={room.name}>
-              <img src={room.image} alt={room.name} />
+              <img src={room.image} alt={t(room.name)} />
 
               <div className="card-content">
-                <h3>{room.name}</h3>
-                <p>{room.description}</p>
+                <h3>{t(room.name)}</h3>
+                <p>{t(room.description)}</p>
 
                 <a href="#booking" className="book-btn">
-                  Book Now →
+                  {t("Book Now")} →
                 </a>
               </div>
             </div>
@@ -38,11 +43,10 @@ export default function RoomsPage() {
 
       <section className="section booking-section" id="booking">
         <div className="section-title booking-intro">
-          <p>RESERVE YOUR STAY</p>
-          <h2>Plan Your Stay at Niwasa Villa</h2>
+          <p>{t("RESERVE YOUR STAY")}</p>
+          <h2>{t("Plan Your Stay at Niwasa Villa")}</h2>
           <p>
-            Share a few details about your visit, and our team will be in touch
-            to help arrange a stay that suits you.
+            {t("Share a few details about your visit, and our team will be in touch to help arrange a stay that suits you.")}
           </p>
         </div>
 

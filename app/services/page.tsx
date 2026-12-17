@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { services } from "@/lib/site-data";
 import Link from "next/link";
+import { useLanguage } from "@/lib/language";
 
 const serviceDetails = [
   {
@@ -39,23 +40,24 @@ const serviceDetails = [
 
 export default function ServicesPage() {
   const [selectedService, setSelectedService] = useState<number | null>(null);
+  const { t } = useLanguage();
 
   return (
     <>
       <section className="page-banner services-banner">
         <div>
-          <p>SLOW DOWN. STAY AWHILE.</p>
-          <h1>The Niwasa Experience</h1>
-          <span>Home / Services</span>
+          <p>{t("SLOW DOWN. STAY AWHILE.")}</p>
+          <h1>{t("The Niwasa Experience")}</h1>
+          <span>{t("Home / Services")}</span>
         </div>
       </section>
 
       <section className="service-page-section">
         <div className="section-title">
-          <p>MADE FOR YOUR MOMENTS</p>
-          <h2>Make this stay your own</h2>
+          <p>{t("MADE FOR YOUR MOMENTS")}</p>
+          <h2>{t("Make this stay your own")}</h2>
           <span className="service-section-subtitle">
-            A little time for yourself, a long meal, or a celebration with everyone you love.
+            {t("A little time for yourself, a long meal, or a celebration with everyone you love.")}
           </span>
         </div>
 
@@ -86,19 +88,19 @@ export default function ServicesPage() {
                     </span>
                   </span>
                   <span className="service-page-category">
-                    {details.category}
+                    {t(details.category)}
                   </span>
-                  <span className="service-page-card-title">{service}</span>
+                  <span className="service-page-card-title">{t(service)}</span>
                   <span className="service-page-description">
-                    {details.description}
+                    {t(details.description)}
                   </span>
                 </button>
                 <Link
                   className="service-page-link"
                   href="/rooms#booking"
-                  aria-label={`Book a stay to enjoy ${service}`}
+                  aria-label={`${t("Book a stay to enjoy")} ${t(service)}`}
                 >
-                  Plan your stay <span aria-hidden="true">→</span>
+                  {t("Plan your stay")} <span aria-hidden="true">→</span>
                 </Link>
               </article>
             );
@@ -107,10 +109,10 @@ export default function ServicesPage() {
       </section>
 
       <section className="cta services-cta">
-        <h2>Your next favourite memory starts here</h2>
-        <p>Choose your dates, and let us help you plan the rest.</p>
+        <h2>{t("Your next favourite memory starts here")}</h2>
+        <p>{t("Choose your dates, and let us help you plan the rest.")}</p>
         <Link href="/rooms#booking" className="book-btn">
-          Book Your Stay
+          {t("Book Your Stay")}
         </Link>
       </section>
     </>

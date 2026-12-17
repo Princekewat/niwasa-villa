@@ -1,29 +1,34 @@
+"use client";
+
 import Link from "next/link";
 import { rooms, services } from "@/lib/site-data";
 import HomeHero from "@/components/HomeHero";
+import { useLanguage } from "@/lib/language";
 
 export default function HomePage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <HomeHero />
 
       <section className="section">
         <div className="section-title">
-          <p>OUR ACCOMMODATION</p>
-          <h2>Discover Our Rooms</h2>
+          <p>{t("OUR ACCOMMODATION")}</p>
+          <h2>{t("Discover Our Rooms")}</h2>
         </div>
 
         <div className="room-grid">
           {rooms.slice(0, 3).map((room) => (
             <div className="room-card" key={room.name}>
-              <img src={room.image} alt={room.name} />
+              <img src={room.image} alt={t(room.name)} />
 
               <div className="card-content">
-                <h3>{room.name}</h3>
-                <p>{room.description}</p>
+                <h3>{t(room.name)}</h3>
+                <p>{t(room.description)}</p>
 
                 <Link href="/rooms#booking">
-                  Book Now →
+                  {t("Book Now")} →
                 </Link>
               </div>
             </div>
@@ -33,25 +38,25 @@ export default function HomePage() {
 
       <section className="section services-section">
         <div className="section-title">
-          <p>WHAT WE OFFER</p>
-          <h2>Our Services</h2>
+          <p>{t("WHAT WE OFFER")}</p>
+          <h2>{t("Our Services")}</h2>
         </div>
 
         <div className="service-grid">
           {services.map((service) => (
             <div className="service-card" key={service}>
               <span>✦</span>
-              <h3>{service}</h3>
+              <h3>{t(service)}</h3>
             </div>
           ))}
         </div>
       </section>
 
       <section className="cta">
-        <h2>Your Perfect Stay Awaits</h2>
-        <p>Relax, enjoy and create unforgettable memories.</p>
+        <h2>{t("Your Perfect Stay Awaits")}</h2>
+        <p>{t("Relax, enjoy and create unforgettable memories.")}</p>
         <Link href="/rooms#booking" className="book-btn">
-          Reserve Your Room →
+          {t("Reserve Your Room")} →
         </Link>
       </section>
     </>

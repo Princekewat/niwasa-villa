@@ -3,6 +3,7 @@
  import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
  import gsap from "gsap";
+ import { useLanguage } from "@/lib/language";
 
 const heroImages = [
   "/images/hero-villa.jpg",
@@ -16,6 +17,7 @@ const heroImages = [
 export default function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const heroContentRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -67,18 +69,17 @@ export default function HomeHero() {
       <div className="hero-overlay" aria-hidden="true" />
 
       <div className="hero-content" ref={heroContentRef}>
-        <p className="hero-kicker">WELCOME TO NIWASA VILLA</p>
+        <p className="hero-kicker">{t("WELCOME TO NIWASA VILLA")}</p>
         <h1>
-          <span className="hero-title-line-1">Experience</span>
+          <span className="hero-title-line-1">{t("Experience")}</span>
           <br />
-          <span className="hero-title-line-2">Luxury &amp; Tranquility</span>
+          <span className="hero-title-line-2">{t("Luxury & Tranquility")}</span>
         </h1>
         <p className="hero-description">
-          Escape to a world of comfort, nature and elegance
-          at our beautiful villa.
+          {t("Escape to a world of comfort, nature and elegance at our beautiful villa.")}
         </p>
         <Link href="/rooms#booking" className="book-btn">
-          Book Your Stay →
+          {t("Book Your Stay")} →
         </Link>
       </div>
     </section>
