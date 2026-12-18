@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Booking from "@/models/Booking";
-
-export const runtime = "nodejs";
-
 export async function POST(req: Request) {
   try {
     const body = await req.json();
