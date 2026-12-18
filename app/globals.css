@@ -1457,28 +1457,44 @@ a {
 
 @media(max-width: 850px) {
   .header {
-    flex-wrap: wrap;
+    position: relative;
+    flex-wrap: nowrap;
     justify-content: space-between;
     gap: 12px;
   }
 
   .menu-toggle {
     display: flex;
-    order: 2;
+    order: 3;
+    flex-shrink: 0;
   }
 
   .language-switcher {
+    order: 2;
+  }
+
+  .header .logo {
     order: 1;
+    min-width: 0;
+  }
+
+  .header .logo > div {
+    min-width: 0;
   }
 
   .header nav {
     display: none;
     order: 3;
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
     flex-direction: column;
     gap: 0;
-    padding: 8px 0 0;
+    padding: 8px 5%;
+    background: var(--dark);
     border-top: 1px solid rgba(255, 255, 255, 0.14);
+    z-index: 50;
   }
 
   .header nav.is-open {
@@ -1526,6 +1542,36 @@ a {
 }
 
 @media(max-width: 550px) {
+  .header {
+    min-height: 72px;
+    padding: 10px 4%;
+    gap: 8px;
+  }
+
+  .header .logo {
+    font-size: 18px;
+  }
+
+  .header .logo span {
+    font-size: 28px;
+  }
+
+  .header .logo small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .language-switcher select {
+    max-width: 92px;
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
   .hero h1 {
     font-size: 42px;
   }

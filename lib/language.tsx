@@ -5,7 +5,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -147,6 +147,10 @@ const translations: Record<string, string> = {
   "Send Enquiry": "पूछताछ भेजें",
   "Thank you! Your message has been sent.": "धन्यवाद! आपका संदेश भेज दिया गया है।",
   "Unable to send message.": "संदेश भेजा नहीं जा सका।",
+  "The enquiry service is temporarily unavailable.": "पूछताछ सेवा अभी अस्थायी रूप से उपलब्ध नहीं है।",
+  "The booking service is temporarily unavailable.": "बुकिंग सेवा अभी अस्थायी रूप से उपलब्ध नहीं है।",
+  "Reviews are temporarily unavailable.": "समीक्षाएँ अभी अस्थायी रूप से उपलब्ध नहीं हैं।",
+  "Reviews are temporarily unavailable. Please try again.": "समीक्षाएँ अभी अस्थायी रूप से उपलब्ध नहीं हैं। कृपया फिर से कोशिश करें।",
   "Message sending failed": "संदेश भेजने में विफल।",
   "Something went wrong": "कुछ गड़बड़ हुई।",
   "All required fields must be filled.": "सभी आवश्यक जानकारी भरें।",
@@ -185,22 +189,43 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+const languageListeners = new Set<() => void>();
 
-  useEffect(() => {
-    const savedLanguage = window.localStorage.getItem("niwasa-language");
-    const detectedLanguage = navigator.languages.some((locale) =>
-      locale.toLowerCase().startsWith("hi")
-    )
-      ? "hi"
-      : "en";
-    setLanguageState(
-      savedLanguage === "hi" || savedLanguage === "en"
-        ? savedLanguage
-        : detectedLanguage
-    );
-  }, []);
+function getLanguageSnapshot(): Language {
+  if (typeof window === "undefined") return "en";
+
+  const savedLanguage = window.localStorage.getItem("niwasa-language");
+  if (savedLanguage === "hi" || savedLanguage === "en") return savedLanguage;
+
+  const locales = navigator.languages.length
+    ? navigator.languages
+    : [navigator.language];
+  return locales.some((locale) => locale.toLowerCase().startsWith("hi"))
+    ? "hi"
+    : "en";
+}
+
+function subscribeToLanguage(listener: () => void) {
+  languageListeners.add(listener);
+  window.addEventListener("storage", listener);
+
+  return () => {
+    languageListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function saveLanguage(language: Language) {
+  window.localStorage.setItem("niwasa-language", language);
+  languageListeners.forEach((listener) => listener());
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    () => "en" as Language
+  );
 
   useEffect(() => {
     document.documentElement.lang = language === "hi" ? "hi" : "en";
@@ -209,10 +234,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
-      setLanguage: (nextLanguage) => {
-        window.localStorage.setItem("niwasa-language", nextLanguage);
-        setLanguageState(nextLanguage);
-      },
+      setLanguage: saveLanguage,
       t: (text) => (language === "hi" ? translations[text] ?? text : text),
     }),
     [language]

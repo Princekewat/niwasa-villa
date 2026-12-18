@@ -2,13 +2,38 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Contact from "@/models/Contact";
 
+export const runtime = "nodejs";
+
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Please submit a valid enquiry." },
+        { status: 400 }
+      );
+    }
 
-    const { name, email, subject, message } = body;
+    if (typeof body !== "object" || body === null) {
+      return NextResponse.json(
+        { error: "Please submit a valid enquiry." },
+        { status: 400 }
+      );
+    }
 
-    if (!name || !email || !message) {
+    const { name, email, subject, message } =
+      body as Record<string, unknown>;
+
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof message !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !message.trim()
+    ) {
       return NextResponse.json(
         { error: "All required fields must be filled." },
         { status: 400 }
@@ -20,7 +45,9 @@ export async function POST(req: Request) {
     const contact = await Contact.create({
       name: String(name).trim(),
       email: String(email).trim().toLowerCase(),
-      subject: subject || "Website Enquiry",
+      subject: typeof subject === "string" && subject.trim()
+        ? subject.trim()
+        : "Website Enquiry",
       message: String(message).trim(),
     });
 
@@ -37,8 +64,8 @@ export async function POST(req: Request) {
     console.error("Contact API:", error);
 
     return NextResponse.json(
-      { error: "Unable to send message." },
-      { status: 500 }
+      { error: "The enquiry service is temporarily unavailable." },
+      { status: 503 }
     );
   }
 }

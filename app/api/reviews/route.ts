@@ -2,6 +2,8 @@ import { connection, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Review from "@/models/Review";
 
+export const runtime = "nodejs";
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -28,8 +30,8 @@ export async function GET() {
   } catch (error) {
     console.error("Reviews API:", error);
     return NextResponse.json(
-      { error: "Unable to load reviews." },
-      { status: 500 }
+      { error: "Reviews are temporarily unavailable." },
+      { status: 503 }
     );
   }
 }
@@ -99,8 +101,8 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error("Reviews API:", error);
     return NextResponse.json(
-      { error: "Unable to save your review. Please try again." },
-      { status: 500 }
+      { error: "Reviews are temporarily unavailable. Please try again." },
+      { status: 503 }
     );
   }
 }
